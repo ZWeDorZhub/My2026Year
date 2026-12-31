@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>2026 — The Year I Built Things</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d34;--panel2:#1b2642;--text:#f4f6ff;--muted:#aab4d0;--accent:#8b9cff;--cyan:#65e4dc;--line:#ffffff18}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#27366b55,transparent 38%),radial-gradient(ellipse at 0% 40%,#174b5550,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+button{font:inherit}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,20px);background:#0b1020dd;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-weight:850;letter-spacing:.08em}.brand span{color:var(--cyan)}
+.lang{border:1px solid #ffffff2b;background:var(--panel);color:var(--text);padding:9px 14px;border-radius:12px;cursor:pointer}
+main{width:min(1050px,90%);margin:auto}
+.hero{min-height:77vh;display:grid;align-content:center;padding:70px 0 55px;position:relative}
+.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(3.3rem,10vw,7.8rem);line-height:.92;letter-spacing:-.075em;margin:18px 0}
+h1 .year{color:var(--accent)}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:650px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{border:1px solid var(--line);background:#ffffff09;padding:8px 13px;border-radius:999px;color:#dce3ff;font-size:.88rem}
+.countdown{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.timebox{min-width:86px;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.timebox strong{display:block;font-size:1.8rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.timebox small{color:var(--muted)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.section-kicker{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,var(--panel),#11182b);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card .emoji{font-size:1.7rem}.card h3{margin:8px 0 6px;font-size:1.13rem}.card p{margin:0;color:var(--muted)}
+.timeline{display:grid;gap:0;margin-top:10px}
+.event{display:grid;grid-template-columns:105px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
+.event time{color:var(--cyan);font-weight:800;font-size:.88rem}.event p{margin:3px 0 0;color:var(--muted)}
+.birthday{background:linear-gradient(135deg,#26366c,#472b65 65%,#203b58);border:1px solid #ffffff28;border-radius:24px;padding:clamp(24px,5vw,42px);position:relative;overflow:hidden}
+.birthday:after{content:"✦  ✧  ✦";position:absolute;right:22px;top:18px;color:#ffffff77;font-size:1.6rem;letter-spacing:10px}
+.birthday h2{margin:8px 0}.birthday p{color:#e0e5ff;max-width:650px}
+.birthday-date{font-size:clamp(2rem,6vw,4rem);font-weight:900;letter-spacing:-.06em;margin:10px 0}
+.note{font-size:.88rem;color:var(--muted);margin-top:22px}
+footer{padding:36px 0 55px;color:var(--muted);font-size:.9rem;text-align:center}
+.hidden{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.event{grid-template-columns:75px 1fr}.hero{min-height:70vh}.topbar{padding-inline:5%}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MY YEAR<span> / 2026</span></div>
+  <button class="lang" id="language" type="button" aria-label="Switch language">🇺🇦 Українська</button>
+</header>
+<main>
+  <div class="hero">
+    <div class="eyebrow" data-en="A YEAR IN REVIEW · PERSONAL ARCHIVE" data-uk="ПІДСУМКИ РОКУ · ОСОБИСТИЙ АРХІВ">A YEAR IN REVIEW · PERSONAL ARCHIVE</div>
+    <h1><span data-en="MY" data-uk="МІЙ">MY</span><br><span class="year">2026</span><span data-en="." data-uk=".">.</span></h1>
+    <p class="lead" data-en="A year of experiments, code, games, ideas, unexpected progress, and getting closer to the things I want to build." data-uk="Рік експериментів, коду, ідей, несподіваного прогресу та нових можливостей.">A year of experiments, code, games, ideas, unexpected progress, and getting closer to the things I want to build.</p>
+    <div class="hero-meta">
+      <span class="pill" data-en="💻 Programmer mode" data-uk="💻 Режим програміста">💻 Programmer mode</span>
+      <span class="pill" data-en="🎮 Gaming memories" data-uk="✨ Спогади року">🎮 Gaming memories</span>
+      <span class="pill" data-en="🇺🇦 Ukraine" data-uk="🇺🇦 Україна">🇺🇦 Ukraine</span>
+    </div>
+    <div class="countdown" aria-label="Countdown to New Year">
+      <div class="timebox"><strong id="days">--</strong><small data-en="Days" data-uk="Днів">Days</small></div>
+      <div class="timebox"><strong id="hours">--</strong><small data-en="Hours" data-uk="Годин">Hours</small></div>
+      <div class="timebox"><strong id="minutes">--</strong><small data-en="Minutes" data-uk="Хвилин">Minutes</small></div>
+      <div class="timebox"><strong id="seconds">--</strong><small data-en="Seconds" data-uk="Секунд">Seconds</small></div>
+    </div>
+    <p class="note" id="countLabel">Counting down to January 1, 2027.</p>
+  </div>
+
+  <section>
+    <div class="section-kicker" data-en="THE BIG PICTURE" data-uk="ГОЛОВНЕ">THE BIG PICTURE</div>
+    <h2 data-en="What made this year mine" data-uk="Чим запам’ятався цей рік">What made this year mine</h2>
+    <div class="grid">
+      <article class="card"><div class="emoji">💻</div><h3 data-en="Building with code" data-uk="Створення за допомогою коду">Building with code</h3><p data-en="Kept learning and making projects, exploring how software works instead of only using it." data-uk="Продовжував вивчати програмування та створювати власні проєкти, досліджуючи, як працює програмне забезпечення.">Kept learning and making projects, exploring how software works instead of only using it.</p></article>
+      <article class="card"><div class="emoji">🧠</div><h3 data-en="Learning by experimenting" data-uk="Навчання через експерименти">Learning by experimenting</h3><p data-en="Tried ideas, ran into bugs, changed direction, and learned from the process." data-uk="Перевіряв ідеї, знаходив помилки, змінював підхід і вчився на власному досвіді.">Tried ideas, ran into bugs, changed direction, and learned from the process.</p></article>
+      <article class="card"><div class="emoji">🛠️</div><h3 data-en="Making things real" data-uk="Перетворення ідей на реальність">Making things real</h3><p data-en="From small experiments to bigger projects, the goal was to make something that actually works." data-uk="Від невеликих експериментів до більших проєктів — головне було створити те, що справді працює.">From small experiments to bigger projects, the goal was to make something that actually works.</p></article>
+      <article class="card"><div class="emoji">🚀</div><h3 data-en="More ideas ahead" data-uk="Попереду ще більше ідей">More ideas ahead</h3><p data-en="2026 was another step, not the finish line. There is more to learn and build." data-uk="2026-й був лише черговим кроком, а не фінішем. Попереду ще багато нового.">2026 was another step, not the finish line. There is more to learn and build.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-kicker" data-en="MILESTONES" data-uk="МОЇ ДОСЯГНЕННЯ">MILESTONES</div>
+    <h2 data-en="Things I worked on" data-uk="Над чим я працював">Things I worked on</h2>
+    <div class="timeline">
+      <div class="event"><time>2026</time><div><strong>ComOS</strong><p data-en="Continued exploring operating-system development, boot processes, low-level concepts, and desktop ideas." data-uk="Продовжив досліджувати розробку операційних систем, завантаження, низькорівневі концепції та ідеї робочого столу.">Continued exploring operating-system development, boot processes, low-level concepts, and desktop ideas.</p></div></div>
+      <div class="event"><time>2026</time><div><strong data-en="Programming projects" data-uk="Проєкти з програмування">Programming projects</strong><p data-en="Worked with Python and other languages, making games, experiments, and useful little tools." data-uk="Працював із Python та іншими мовами, створював ігри, експерименти й корисні невеликі інструменти.">Worked with Python and other languages, making games, experiments, and useful little tools.</p></div></div>
+      <div class="event"><time>2026</time><div><strong data-en="3D experiments" data-uk="3D-експерименти">3D experiments</strong><p data-en="Explored 3D wireframes and rendering ideas, including experiments in Scratch." data-uk="Досліджував 3D-каркасні моделі та ідеї рендерингу, зокрема експерименти у Scratch.">Explored 3D wireframes and rendering ideas, including experiments in Scratch.</p></div></div>
+      <div class="event"><time>2026</time><div><strong data-en="New technical challenges" data-uk="Нові технічні виклики">New technical challenges</strong><p data-en="Tested different systems and development setups, learning what works and what doesn't." data-uk="Тестував різні системи та середовища розробки, з’ясовуючи, що працює, а що ні.">Tested different systems and development setups, learning what works and what doesn't.</p></div></div>
+    </div>
+  </section>
+
+  <section id="birthday">
+    <div class="birthday">
+      <div class="section-kicker" data-en="A SPECIAL DAY" data-uk="ОСОБЛИВИЙ ДЕНЬ">A SPECIAL DAY</div>
+      <h2 data-en="New year. New level." data-uk="Новий рік. Новий рівень.">New year. New level.</h2>
+      <div class="birthday-date" data-en="JAN 01 🎂" data-uk="1 СІЧНЯ 🎂">JAN 01 🎂</div>
+      <p data-en="The calendar flips, a new year begins, and it's also my birthday. One date, two celebrations. Hello, 2027 — and hello, Level 12!" data-uk="Змінюється календар, починається новий рік, і водночас це мій день народження. Одна дата — два свята. Привіт, 2027-й і новий рівень!">The calendar flips, a new year begins, and it's also my birthday. One date, two celebrations. Hello, 2027 — and hello, Level 12!</p>
+    </div>
+  </section>
+
+  <section id="games" class="private-en">
+    <div class="section-kicker">THE GAME LOG</div>
+    <h2>Games, worlds & progress 🎮</h2>
+    <div class="grid">
+      <article class="card"><div class="emoji">⛏️</div><h3>Minecraft</h3><p>Moved to official Minecraft, joined friends' multiplayer adventures, built underground bases and farms, explored, traded, and kept developing ideas in the world.</p></article>
+      <article class="card"><div class="emoji">🔺</div><h3>Geometry Dash</h3><p>Kept pushing through difficult levels, improving consistency, practicing runs, and working toward new milestones.</p></article>
+      <article class="card"><div class="emoji">🧊</div><h3>3D Engine experiments</h3><p>Explored a wireframe 3D engine in Scratch — turning geometry and rendering concepts into something visible.</p></article>
+      <article class="card"><div class="emoji">🖥️</div><h3>Operating-system adventures</h3><p>ComOS development and trying out different operating systems kept the technical side of the year interesting.</p></article>
+    </div>
+  </section>
+
+  <section id="mmtb" class="private-en">
+    <div class="section-kicker">THE PEOPLE & THE MOMENTS</div>
+    <h2>MMTB — friends' corner</h2>
+    <div class="card">
+      <div class="emoji">💬🎮</div>
+      <h3>A private group, good company</h3>
+      <p>MMTB is a private group where I talk and play games with my friends. A place for conversations, multiplayer sessions, random moments, and shared memories.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-kicker" data-en="NEXT CHAPTER" data-uk="НАСТУПНИЙ РОЗДІЛ">NEXT CHAPTER</div>
+    <h2 data-en="2027: keep building." data-uk="2027: продовжувати створювати.">2027: keep building.</h2>
+    <p class="lead" data-en="More code. More experiments. More things that start as an idea and become real. Thanks, 2026." data-uk="Більше коду. Більше експериментів. Більше ідей, які стають реальністю. Дякую, 2026-й.">More code. More experiments. More things that start as an idea and become real. Thanks, 2026.</p>
+  </section>
+  <footer>© 2026 · <span data-en="A personal year in review" data-uk="Мої підсумки року">A personal year in review</span> ✦</footer>
+</main>
+<script>
+let currentLang = "en";
+const languageButton = document.getElementById("language");
+function setLanguage(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[lang]});
+  document.querySelectorAll(".private-en").forEach(el=>el.classList.toggle("hidden",lang!=="en"));
+  languageButton.textContent=lang==="en"?"🇺🇦 Українська":"🇬🇧 English";
+  document.title=lang==="en"?"2026 — The Year I Built Things":"2026 — Мій рік";
+  document.getElementById("countLabel").textContent=lang==="en"?"Counting down to January 1, 2027.":"Відлік до 1 січня 2027 року.";
+}
+languageButton.addEventListener("click",()=>setLanguage(currentLang==="en"?"uk":"en"));
+function updateCountdown(){
+  const now=new Date(), target=new Date(2027,0,1,0,0,0), diff=Math.max(0,target-now);
+  const values={days:Math.floor(diff/86400000),hours:Math.floor(diff/3600000)%24,minutes:Math.floor(diff/60000)%60,seconds:Math.floor(diff/1000)%60};
+  Object.entries(values).forEach(([id,value])=>document.getElementById(id).textContent=String(value).padStart(2,"0"));
+  if(diff===0) document.getElementById("countLabel").textContent=currentLang==="en"?"🎉 Happy New Year 2027!":"🎉 З Новим 2027 роком!";
+}
+setLanguage("en");updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
